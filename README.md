@@ -4,6 +4,26 @@ Greg Glitter is a Matchbox shader for Autodesk Flame that adds controllable glit
 
 It is built for finishing workflows where you want glitter to sit on highlights, glossy surfaces, product details, fabric, print, beauty shots, or stylized commercial plates without leaving Flame.
 
+## Preview
+
+### Batch Connections
+
+Source plate, generated track map, and optional matte connected into Greg Glitter:
+
+![Greg Glitter Batch connections](docs/greg_glitter_batch_connections.png)
+
+### Glitter Flakes Result
+
+Tracked glitter flakes on the magazine plate:
+
+![Greg Glitter flakes result](docs/greg_glitter_flakes_result.png)
+
+### Star Glints Controls
+
+Star glint style with controls visible in Flame:
+
+![Greg Glitter star glints controls](docs/greg_glitter_star_glints_controls.png)
+
 ## Download
 
 Use the compiled Matchbox:

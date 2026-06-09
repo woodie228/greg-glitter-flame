@@ -1,0 +1,130 @@
+<ShaderNodePreset SupportsAdaptiveDegradation="False" SupportsAction="False" SupportsTransition="False" SupportsTimeline="False" TimelineUseBack="False" MatteProvider="False" CommercialUsePermitted="True" ShaderType="Matchbox" SoftwareVersion="2017.0.0" LimitInputsToTexture="True" Version="2" Description="Procedural glitter filter that adds thresholded twinkling star glints to bright image detail." Name="Greg Glitter">
+   <Shader Clear="0" GridSubdivision="1" OutputBitDepth="Output" Index="1">
+      <Uniform Max="4" Min="0" Default="0" Inc="1" Tooltip="Choose the output view." Row="0" Col="0" Page="0" Type="int" ChannelName="Output Mode" DisplayName="Output Mode" Name="output_mode" ValueType="Popup">
+         <PopupEntry Title="Composite" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Glitter Only" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Glitter Matte" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Threshold Preview" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="Track Map Preview" Value="4">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="1" Inc="1" Tooltip="Choose between star glints, dense glitter flakes, or a mix of both." Row="1" Col="0" Page="0" Type="int" ChannelName="Style" DisplayName="Style" Name="glitter_style" ValueType="Popup">
+         <PopupEntry Title="Star Glints" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Glitter Flakes" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Mixed" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.72" Inc="0.005" Tooltip="Only pixels brighter than this value can seed glitter." Row="2" Col="0" Page="0" Type="float" ChannelName="Threshold" DisplayName="Threshold" Name="threshold">
+      </Uniform>
+      <Uniform ResDependent="None" Max="0.5" Min="0.001" Default="0.08" Inc="0.005" Tooltip="Softens the brightness threshold." Row="3" Col="0" Page="0" Type="float" ChannelName="Softness" DisplayName="Softness" Name="softness">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.35" Inc="0.01" Tooltip="Probability of a glitter point within each procedural cell." Row="4" Col="0" Page="0" Type="float" ChannelName="Density" DisplayName="Density" Name="density">
+      </Uniform>
+      <Uniform ResDependent="None" Max="96.0" Min="4.0" Default="24.0" Inc="1.0" Tooltip="Average spacing between potential glitter points in pixels." Row="0" Col="4" Page="0" Type="float" ChannelName="Cell Size" DisplayName="Cell Size" Name="cell_size">
+      </Uniform>
+      <Uniform Max="5" Min="0" Default="0" Inc="1" Tooltip="Choose how generated glitter is blended back over the source. Current preserves the existing Greg Glitter look." Row="2" Col="4" Page="0" Type="int" ChannelName="Blend Mode" DisplayName="Blend Mode" Name="blend_mode" ValueType="Popup">
+         <PopupEntry Title="Current" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Screen" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Add" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Normal" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="Overlay" Value="4">
+         </PopupEntry>
+         <PopupEntry Title="Soft Light" Value="5">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Max="3" Min="0" Default="0" Inc="1" Tooltip="Choose the glitter color source. Current preserves the existing source/tint/iridescent behavior." Row="3" Col="4" Page="0" Type="int" ChannelName="Color Mode" DisplayName="Color Mode" Name="color_mode" ValueType="Popup">
+         <PopupEntry Title="Current" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Source Color" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Tint Color" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Iridescent" Value="3">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="32.0" Min="0.2" Default="2.0" Inc="0.1" Tooltip="Core size of each glitter point in pixels." Row="0" Col="1" Page="0" Type="float" ChannelName="Sparkle Size" DisplayName="Sparkle Size" Name="sparkle_size">
+      </Uniform>
+      <Uniform ResDependent="None" Max="160.0" Min="0.0" Default="24.0" Inc="0.5" Tooltip="Length of the star streaks in pixels." Row="1" Col="1" Page="0" Type="float" ChannelName="Streak Length" DisplayName="Streak Length" Name="streak_length">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Amount of star-glint streaks mixed into the result. Keep at 0 for pure Glitter Flakes." Row="2" Col="1" Page="0" Type="float" ChannelName="Glint Amount" DisplayName="Glint Amount" Name="glint_amount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="12.0" Min="0.0" Default="2.0" Inc="0.05" Tooltip="Brightness of the generated glitter." Row="3" Col="1" Page="0" Type="float" ChannelName="Intensity" DisplayName="Intensity" Name="intensity">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="How much individual sparkles pulse as Twinkle Phase changes." Row="4" Col="1" Page="0" Type="float" ChannelName="Twinkle" DisplayName="Twinkle" Name="twinkle">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1000.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Animate this value to create shimmer over time." Row="1" Col="4" Page="0" Type="float" ChannelName="Twinkle Phase" DisplayName="Twinkle Phase" Name="twinkle_phase">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="How much the star shape itself follows the Track Map. Keep low to avoid warped glitter; raise only if you want surface-locked deformation." Row="2" Col="3" Page="0" Type="float" ChannelName="Shape Tracking" DisplayName="Shape Tracking" Name="shape_tracking">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.85" Inc="0.01" Tooltip="Makes the twinkle more poppy and intermittent instead of a gentle pulse." Row="4" Col="3" Page="0" Type="float" ChannelName="Twinkle Pop" DisplayName="Twinkle Pop" Name="twinkle_pop">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.20" Inc="0.01" Tooltip="Blend between source highlight color and the RGB tint controls." Row="0" Col="2" Page="0" Type="float" ChannelName="Tint Amount" DisplayName="Tint Amount" Name="color_amount">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Red component of the glitter tint." Row="1" Col="2" Page="0" Type="float" ChannelName="Tint Red" DisplayName="Tint Red" Name="tint_r">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="0.0" Default="0.92" Inc="0.01" Tooltip="Green component of the glitter tint." Row="2" Col="2" Page="0" Type="float" ChannelName="Tint Green" DisplayName="Tint Green" Name="tint_g">
+      </Uniform>
+      <Uniform ResDependent="None" Max="2.0" Min="0.0" Default="0.72" Inc="0.01" Tooltip="Blue component of the glitter tint." Row="3" Col="2" Page="0" Type="float" ChannelName="Tint Blue" DisplayName="Tint Blue" Name="tint_b">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="1.0" Inc="0.01" Tooltip="Blend between the source and the glitter composite." Row="4" Col="2" Page="0" Type="float" ChannelName="Mix" DisplayName="Mix" Name="mix_amount">
+      </Uniform>
+      <Uniform Row="3" Col="3" Page="0" Default="True" Tooltip="Pass source alpha through unchanged in Composite and Glitter Only modes." Type="bool" ChannelName="Preserve Alpha" DisplayName="Preserve Alpha" Name="preserve_alpha">
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Use the optional Track Map RG input as stable glitter coordinates. 0 is normal screen-space glitter; 1 sticks to the track map." Row="0" Col="3" Page="0" Type="float" ChannelName="Tracking" DisplayName="Tracking" Name="tracking_strength">
+      </Uniform>
+      <Uniform Max="2" Min="0" Default="0" Inc="1" Tooltip="Choose which Track Map channels are used as X/Y. Use BG for track maps generated before the channel-order fix." Row="1" Col="3" Page="0" Type="int" ChannelName="Track Channels" DisplayName="Track Channels" Name="track_channel" ValueType="Popup">
+         <PopupEntry Title="RG" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="BG Legacy" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="GB" Value="2">
+         </PopupEntry>
+      </Uniform>
+      <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.0" Inc="0.01" Tooltip="Blend in the optional Matte input to limit where glitter appears. 0 ignores the Matte input." Row="0" Col="5" Page="0" Type="float" ChannelName="Matte Strength" DisplayName="Matte Strength" Name="matte_strength">
+      </Uniform>
+      <Uniform Max="4" Min="0" Default="0" Inc="1" Tooltip="Choose which channel from the optional Matte input drives glitter placement." Row="1" Col="5" Page="0" Type="int" ChannelName="Matte Channel" DisplayName="Matte Channel" Name="matte_channel" ValueType="Popup">
+         <PopupEntry Title="Alpha" Value="0">
+         </PopupEntry>
+         <PopupEntry Title="Red" Value="1">
+         </PopupEntry>
+         <PopupEntry Title="Green" Value="2">
+         </PopupEntry>
+         <PopupEntry Title="Blue" Value="3">
+         </PopupEntry>
+         <PopupEntry Title="Luminance" Value="4">
+         </PopupEntry>
+      </Uniform>
+      <Uniform Row="2" Col="5" Page="0" Default="False" Tooltip="Invert the optional Matte input before it limits glitter." Type="bool" ChannelName="Invert Matte" DisplayName="Invert Matte" Name="invert_matte">
+      </Uniform>
+      <Uniform Index="0" NoInput="Error" Tooltip="Image to receive the glitter effect." DisplayName="Front" InputColor="67, 77, 83" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="input1">
+      </Uniform>
+      <Uniform Index="1" NoInput="Black" Tooltip="Optional RG track/UV/STMap-style pass. Use normalized coordinates where red is X and green is Y." DisplayName="Track Map" InputColor="83, 73, 67" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="track_input">
+      </Uniform>
+      <Uniform Index="2" NoInput="Black" Tooltip="Optional matte to limit where glitter appears. Raise Matte Strength to use it." DisplayName="Matte" InputColor="76, 83, 67" Mipmaps="False" GL_TEXTURE_WRAP_T="GL_CLAMP_TO_EDGE" GL_TEXTURE_WRAP_S="GL_CLAMP_TO_EDGE" GL_TEXTURE_MAG_FILTER="GL_LINEAR" GL_TEXTURE_MIN_FILTER="GL_LINEAR" Type="sampler2D" Name="matte_input">
+      </Uniform>
+   </Shader>
+   <Page Name="Greg Glitter" Page="0">
+      <Col Name="Source" Col="0" Page="0">
+      </Col>
+      <Col Name="Sparkle" Col="1" Page="0">
+      </Col>
+      <Col Name="Color / Output" Col="2" Page="0">
+      </Col>
+      <Col Name="Tracking" Col="3" Page="0">
+      </Col>
+      <Col Name="Texture" Col="4" Page="0">
+      </Col>
+      <Col Name="Matte" Col="5" Page="0">
+      </Col>
+   </Page>
+</ShaderNodePreset>
